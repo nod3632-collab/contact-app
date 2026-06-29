@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if action == 'add' %}اضافه کردن مخاطب{% else %}ویرایش مخاطب{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="form-container">
+        <h2>{% if action == 'add' %}اضافه کردن مخاطب جدید{% else %}ویرایش مخاطب{% endif %}</h2>
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+        <form method="POST">
+            <label for="name">نام:</label>
+            <input type="text" name="name" value="{% if action == 'edit' %}{{ contact.name }}{% endif %}" required>
+            <label for="phone">شماره تلفن:</label>
+            <input type="text" name="phone" value="{% if action == 'edit' %}{{ contact.phone }}{% endif %}" required maxlength="11">
+            <label for="email">ایمیل (اختیاری):</label>
+            <input type="email" name="email" value="{% if action == 'edit' and contact.email %}{{ contact.email }}{% endif %}">
+            <input type="submit" value="{% if action == 'add' %}اضافه کردن{% else %}به‌روزرسانی{% endif %}">
+        </form>
+        <a href="{{ url_for('index') }}" class="back-link">بازگشت به لیست</a>
+    </div>
+</body>
+</html>

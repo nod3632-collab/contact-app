@@ -1,0 +1,202 @@
+@font-face {
+    font-family: "calibri";
+    src: url(calibri.ttf);
+}
+
+* {
+    font-family: 'calibri';
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    margin: 40px;
+    direction: rtl;
+    color: #263238;
+}
+
+h1 {
+    text-align: center;
+    color: #1b5e20;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: #1b5e20;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.contact-list {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #dcedc8;
+    transition: background 0.3s ease;
+}
+
+.contact:hover {
+    background: #f1f8e9;
+    border-radius: 8px;
+}
+
+.contact p {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #37474f;
+}
+
+.actions a {
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-left: 10px;
+    transition: all 0.3s ease;
+}
+
+.actions a.edit {
+    background: #388e3c;
+    color: white;
+}
+
+.actions a.edit:hover {
+    background: #2e7d32;
+}
+
+.actions a.delete {
+    background: #d32f2f;
+    color: white;
+}
+
+.actions a.delete:hover {
+    background: #b71c1c;
+}
+
+.add-contact {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.add-contact a {
+    display: inline-block;
+    text-decoration: none;
+    background: #4caf50;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+}
+
+.add-contact a:hover {
+    background: #388e3c;
+}
+
+.no-contacts {
+    text-align: center;
+    color: #78909c;
+    font-size: 1.1rem;
+    padding: 20px;
+}
+
+.form-container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.form-container label {
+    display: block;
+    font-size: 1.1rem;
+    color: #37474f;
+    margin-bottom: 5px;
+}
+
+.form-container input[type="text"],
+.form-container input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #c5e1a5;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.form-container input[type="submit"] {
+    width: 100%;
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.form-container input[type="submit"]:hover {
+    background: #388e3c;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #cc2020;
+    font-size: 1rem;
+    background-color: #e7e6e6;
+    padding: 0.4rem;
+    border-radius: 10%;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.error {
+    color: #d32f2f;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    body {
+        margin: 20px;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    .contact-list, .form-container {
+        padding: 15px;
+    }
+    .contact {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .actions {
+        margin-top: 10px;
+    }
+    .actions a {
+        margin-left: 0;
+        margin-right: 10px;
+    }
+}

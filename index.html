@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت مخاطبین</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>مدیریت مخاطبین</h1>
+    <div class="add-contact">
+        <a href="{{ url_for('add_contact') }}">اضافه کردن مخاطب جدید</a>
+    </div>
+    <div class="contact-list">
+        {% for contact in contacts %}
+        <div class="contact">
+            <p>{{ contact.name }} - {{ contact.phone }}{% if contact.email %} - {{ contact.email }}{% endif %}</p>
+            <div class="actions">
+                <a href="{{ url_for('edit_contact', contact_id=contact.id) }}" class="edit">ویرایش</a>
+                <a href="{{ url_for('delete_contact', contact_id=contact.id) }}" class="delete" onclick="return confirm('مطمئن هستید؟')">حذف</a>
+            </div>
+        </div>
+        {% else %}
+        <p class="no-contacts">هیچ مخاطبی ثبت نشده است.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
